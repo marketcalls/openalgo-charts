@@ -26,6 +26,7 @@ const NOT_LINKED: Readonly<Record<string, string>> = {
   'navigation.defaultBarSpacing': 'navigation is how this chart is moved, not how it looks',
   'navigation.defaultVisibleBars': 'navigation is how this chart is moved, not how it looks',
   'navigation.mousePan': 'navigation is how this chart is moved, not how it looks',
+  'navigation.rightMargin': 'navigation is how this chart is moved, not how it looks',
   'navigation.panEnabled': 'navigation is how this chart is moved, not how it looks',
   'navigation.zoomEnabled': 'navigation is how this chart is moved, not how it looks',
   'statusLine.indicatorsCollapsed': "a fold of this chart's own study rows, toggled on the chart itself; each chart has its own studies",

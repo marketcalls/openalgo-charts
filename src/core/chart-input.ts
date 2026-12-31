@@ -1414,7 +1414,7 @@ export class ChartInput {
    * stops the motion and ends the gesture it would have carried on, so a
    * setting a host applies mid-drag holds from that moment.
    */
-  public _patchNavigation(patch: Partial<ChartNavigationOptions>): void {
+  public _patchNavigation(patch: Partial<ChartNavigationOptions>, live = true): void {
     const wasPan = this._host._navigation.panEnabled, wasZoom = this._host._navigation.zoomEnabled;
     for (const key of ['panEnabled', 'zoomEnabled'] as const) {
       const field = Object.getOwnPropertyDescriptor(patch, key);
@@ -1450,6 +1450,18 @@ export class ChartInput {
     if (typeof spacing === 'number' && Number.isFinite(spacing) && spacing >= 0) {
       if (spacing === 0) delete this._host._navigation.defaultBarSpacing;
       else this._host._navigation.defaultBarSpacing = spacing;
+    }
+    // The right margin, in bars; a saved value is untrusted input like the two above.
+    const margin = patch.rightMargin;
+    if (typeof margin === 'number' && Number.isFinite(margin) && margin >= 0) {
+      const gap = Math.min(500, margin);
+      this._host._navigation.rightMargin = gap;
+      if (gap !== this._host._timeScale.fitRightOffset) {
+        // Move the view to the new gap now; no reset, so price scales keep their Auto-fit setting.
+        this._host._timeScale.setFitRightOffset(gap);
+        this._host._mutateTimeScale(() => this._host._timeScale.setRightOffset(gap));
+        if (live) { this._host.invalidate((m) => m.invalidateGlobal(InvalidationLevel.Full)); this._host._emitViewport('pan'); }
+      }
     }
   }
 

@@ -343,4 +343,42 @@ describe('preferred bar spacing', () => {
     chart.setNavigationOptions({ defaultBarSpacing: 25 });
     expect(chart.timeScale.barSpacing).toBe(20);
   });
+
+  it('reads, applies and persists rightMargin without changing price-scale auto-fit', () => {
+    const { chart } = mount({ timeScale: { rightOffset: 10 } });
+    expect(readChartSettings(chart)['navigation.rightMargin']).toBe(10);
+    expect(chart.timeScale.fitRightOffset).toBe(10);
+
+    chart.setPriceAxisAutoFit(0, 'right', false);
+    applyChartSettings(chart, { 'navigation.rightMargin': 16 });
+    expect(chart.timeScale.fitRightOffset).toBe(16);
+    expect(chart.timeScale.rightOffset).toBe(16);
+    expect(chart.priceAxisState(0, 'right')?.autoFit).toBe(false);
+    expect(readChartSettings(chart)['navigation.rightMargin']).toBe(16);
+
+    chart.timeScale.setRightOffset(2);
+    chart.fitContent();
+    expect(chart.timeScale.rightOffset).toBe(16);
+    chart.timeScale.setRightOffset(2);
+    chart.resetScale();
+    expect(chart.timeScale.rightOffset).toBe(16);
+
+    const saved = readChartSettings(chart);
+    const next = mount();
+    applyChartSettings(next.chart, saved);
+    expect(next.chart.timeScale.fitRightOffset).toBe(16);
+    expect(next.chart.timeScale.rightOffset).toBe(16);
+  });
+
+  it('ignores invalid persisted rightMargin values and clamps above 500', () => {
+    const { chart } = mount({ navigation: { rightMargin: 12 } });
+    expect(chart.timeScale.fitRightOffset).toBe(12);
+    for (const value of [-1, NaN, Infinity, 'wrong']) {
+      chart.restoreState({ version: 1, navigation: { rightMargin: value } });
+      expect(chart.timeScale.fitRightOffset).toBe(12);
+    }
+    chart.setNavigationOptions({ rightMargin: 900 });
+    expect(chart.timeScale.fitRightOffset).toBe(500);
+    expect(chart.timeScale.rightOffset).toBe(500);
+  });
 });
