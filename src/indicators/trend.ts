@@ -17,8 +17,9 @@ import { withTail, whole, cell, claimOf, settle, windowTail, machineTail, type T
 import { seeded, smooth, observed, observedStep, supertrendState, supertrendStep, sarState, sarStep } from './steppers';
 import { withTimeframe } from './timeframe';
 import { num, int, offsetOf, str, src, zoneOf } from './settings';
-import { shift, zip } from './series';
+import { shift, volumeOf, zip } from './series';
 import { periodBoundary } from './calendar';
+import { smoothingMa, MA_TYPE_OPTIONS } from './smoothing';
 
 type Calc = IndicatorDescriptor['calc'];
 
@@ -112,7 +113,9 @@ function bollinger(bars: readonly Bar[], s: Readonly<Record<string, unknown>>): 
   const values = sourceValues(bars, src(s));
   const length = int(s, 'length', 20);
   const mult = num(s, 'stdDev', 2);
-  const basis = sma(values, length);
+  // The deviation is always the source's own over the window; only the basis
+  // follows the chosen average, as in the reference.
+  const basis = smoothingMa(str(s, 'maType', 'SMA'), values, bars.map(volumeOf), length);
   const dev = stdev(values, length);
   // Both kernels return one value per input, as `zip` needs.
   const upper = zip(basis, dev, (b, d) => b + mult * d);
@@ -127,6 +130,7 @@ export const BOLLINGER: IndicatorDescriptor = withTimeframe(withTail({
   placement: 'onchart',
   inputs: [
     { key: 'length', type: 'number', label: 'Length', default: 20, min: 2, max: 1000, step: 1 },
+    { key: 'maType', type: 'select', label: 'Basis MA Type', default: 'SMA', options: MA_TYPE_OPTIONS },
     { key: 'stdDev', type: 'number', label: 'StdDev', default: 2, min: 0.1, max: 10, step: 0.1 },
     { key: 'source', type: 'source', label: 'Source', default: 'close' },
     { key: 'basisColor', type: 'color', label: 'Basis', default: '#f5a623' },
@@ -139,9 +143,11 @@ export const BOLLINGER: IndicatorDescriptor = withTimeframe(withTail({
   ],
   calc: bollinger,
 }, (calc) => windowTail(calc, (s) => {
-  // The basis and the deviation both read one window of the source.
+  // The basis and the deviation both read one window of the source. An EMA or
+  // RMA basis carries every bar before it, so it is computed again in full.
   const length = int(s, 'length', 20);
-  return whole(length) ? length - 1 : null;
+  const maType = str(s, 'maType', 'SMA');
+  return whole(length) && maType !== 'EMA' && maType !== 'SMMA (RMA)' ? length - 1 : null;
 })));
 
 /**

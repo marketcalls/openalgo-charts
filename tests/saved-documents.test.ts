@@ -105,6 +105,8 @@ const SAVED_SINCE_254: readonly Named[] = [
 ];
 /** 2.6.0's study timeframe input, a7922a74: empty is the chart's own interval, the only one a study computed on before. */
 const TIMEFRAME: Named = { path: 'indicators.*.settings.timeframe', change: 'added', why: 'the study timeframe input (2.6.0), empty, the chart\'s own interval' };
+/** The Bollinger Bands basis average: SMA, the only basis the study computed before it had the choice. */
+const BASIS_MA_TYPE: Named = { path: 'indicators.*.settings.maType', change: 'added', why: 'the Bollinger Bands basis average, SMA, the only basis it computed before the choice existed' };
 /** Restoring mirrors the saved grid whole into canvas options, including on each published baseline itself (`--self`). */
 const GRID_MIRROR = 'restoring the saved grid mirrors it whole into the canvas options, as the published baselines do on their own documents';
 /** The unit tests' fake DOM lays the widget out at another plot width than the browser that wrote the layout. */
@@ -131,14 +133,14 @@ const OPENED: readonly Named[] = [
 /** The named changes for one document, by the release that wrote it. A release not listed may change nothing. */
 const CHANGES: Record<string, Record<string, readonly Named[]>> = {
   'chart-state': {
-    '2.5.1': [...SAVED_SINCE_254, TIMEFRAME, { path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }],
-    '2.6.0': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }],
-    '2.6.4': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }],
-    '2.6.5': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }],
-    '2.6.6': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }],
-    '2.7.2': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }],
-    '2.7.3': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }],
-    '2.7.4': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }],
+    '2.5.1': [...SAVED_SINCE_254, TIMEFRAME, { path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }, BASIS_MA_TYPE],
+    '2.6.0': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }, BASIS_MA_TYPE],
+    '2.6.4': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }, BASIS_MA_TYPE],
+    '2.6.5': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }, BASIS_MA_TYPE],
+    '2.6.6': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }, BASIS_MA_TYPE],
+    '2.7.2': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }, BASIS_MA_TYPE],
+    '2.7.3': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }, BASIS_MA_TYPE],
+    '2.7.4': [{ path: 'canvas.grid.horzLines', change: 'added', why: GRID_MIRROR }, BASIS_MA_TYPE],
   },
   'widget-state': {
     '2.5.1': [
@@ -148,42 +150,50 @@ const CHANGES: Record<string, Record<string, readonly Named[]>> = {
       { path: 'panels', change: 'added', why: 'the panel dock (2.5.3), closed, as a 2.5.1 widget had none' },
       { path: 'savedBy', change: 'added', why: SAVED_BY },
       DRAG,
+      ...under('chart', [BASIS_MA_TYPE]),
     ],
     '2.6.0': [
       { path: 'chart.canvas.grid', change: 'added', why: GRID_MIRROR },
       { path: 'chart.barSpacing', change: 'changed', why: PLOT_WIDTH },
       { path: 'savedBy', change: 'added', why: SAVED_BY },
       DRAG,
+      ...under('chart', [BASIS_MA_TYPE]),
     ],
     '2.6.4': [
       { path: 'chart.canvas.grid', change: 'added', why: GRID_MIRROR },
       { path: 'chart.barSpacing', change: 'changed', why: PLOT_WIDTH },
       { path: 'savedBy', change: 'changed', why: 'the restored state records the current writer version' },
+      ...under('chart', [BASIS_MA_TYPE]),
     ],
     '2.6.5': [
       { path: 'chart.canvas.grid', change: 'added', why: GRID_MIRROR },
       { path: 'chart.barSpacing', change: 'changed', why: PLOT_WIDTH },
       { path: 'savedBy', change: 'changed', why: 'the restored state records the current writer version' },
+      ...under('chart', [BASIS_MA_TYPE]),
     ],
     '2.6.6': [
       { path: 'chart.canvas.grid', change: 'added', why: GRID_MIRROR },
       { path: 'chart.barSpacing', change: 'changed', why: PLOT_WIDTH },
       { path: 'savedBy', change: 'changed', why: 'the restored state records the current writer version' },
+      ...under('chart', [BASIS_MA_TYPE]),
     ],
     '2.7.2': [
       { path: 'chart.canvas.grid', change: 'added', why: GRID_MIRROR },
       { path: 'chart.barSpacing', change: 'changed', why: PLOT_WIDTH },
       { path: 'savedBy', change: 'changed', why: 'the restored state records the current writer version' },
+      ...under('chart', [BASIS_MA_TYPE]),
     ],
     '2.7.3': [
       { path: 'chart.canvas.grid', change: 'added', why: GRID_MIRROR },
       { path: 'chart.barSpacing', change: 'changed', why: PLOT_WIDTH },
       { path: 'savedBy', change: 'changed', why: 'the restored state records the current writer version' },
+      ...under('chart', [BASIS_MA_TYPE]),
     ],
     '2.7.4': [
       { path: 'chart.canvas.grid', change: 'added', why: GRID_MIRROR },
       { path: 'chart.barSpacing', change: 'changed', why: PLOT_WIDTH },
       { path: 'savedBy', change: 'changed', why: 'the restored state records the current writer version' },
+      ...under('chart', [BASIS_MA_TYPE]),
     ],
   },
   'widget-storage': {
@@ -194,14 +204,15 @@ const CHANGES: Record<string, Record<string, readonly Named[]>> = {
       { path: 'oac-widget:compat:state.savedBy', change: 'added', why: SAVED_BY },
       ...under('oac-widget:compat:state', [DRAG]),
       { path: 'oac-widget:compat:drawings:NSE:RELIANCE', change: 'added', why: 'drawings are kept per instrument since 2.5.9: the layout\'s own drawings are copied under the instrument it was saved on, and stay in the layout too' },
+      ...under('oac-widget:compat:state.chart', [BASIS_MA_TYPE]),
     ],
-    '2.6.0': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'added', why: SAVED_BY }, ...under('oac-widget:compat:state', [DRAG])],
-    '2.6.4': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }],
-    '2.6.5': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }],
-    '2.6.6': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }],
-    '2.7.2': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }],
-    '2.7.3': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }],
-    '2.7.4': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }],
+    '2.6.0': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'added', why: SAVED_BY }, ...under('oac-widget:compat:state', [DRAG]), ...under('oac-widget:compat:state.chart', [BASIS_MA_TYPE])],
+    '2.6.4': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }, ...under('oac-widget:compat:state.chart', [BASIS_MA_TYPE])],
+    '2.6.5': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }, ...under('oac-widget:compat:state.chart', [BASIS_MA_TYPE])],
+    '2.6.6': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }, ...under('oac-widget:compat:state.chart', [BASIS_MA_TYPE])],
+    '2.7.2': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }, ...under('oac-widget:compat:state.chart', [BASIS_MA_TYPE])],
+    '2.7.3': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }, ...under('oac-widget:compat:state.chart', [BASIS_MA_TYPE])],
+    '2.7.4': [...WIDGET_START, { path: 'oac-widget:compat:state.savedBy', change: 'changed', why: 'the restored state records the current writer version' }, ...under('oac-widget:compat:state.chart', [BASIS_MA_TYPE])],
   },
   'workspace-catalog': { '2.5.1': OPENED, '2.6.0': OPENED, '2.6.4': OPENED, '2.6.5': OPENED, '2.6.6': OPENED, '2.7.2': OPENED, '2.7.3': OPENED, '2.7.4': OPENED },
 };

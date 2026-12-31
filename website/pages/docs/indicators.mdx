@@ -301,7 +301,7 @@ or folds the chart's bars otherwise: see
 | ATR | `atr` | pane | `period=14` |
 | Average Daily Range | `average-daily-range` | pane | `length=14` |
 | BBTrend | `bb-trend` | pane | `shortLength=20`, `longLength=50`, `stdDevMult=2` |
-| Bollinger Bands | `bollinger` | onchart | `length=20`, `stdDev=2`, `source=close` |
+| Bollinger Bands | `bollinger` | onchart | `length=20`, `maType=SMA` (SMA, EMA, SMMA (RMA), WMA or VWMA), `stdDev=2`, `source=close` |
 | Bollinger Bands %b | `bollinger-percent-b` | pane | `length=20`, `source=close`, `mult=2` |
 | Bollinger BandWidth | `bollinger-bandwidth` | pane | `length=20`, `source=close`, `mult=2`, `expansionLength=125`, `contractionLength=125` |
 | Chaikin Volatility | `chaikin-volatility` | pane | `periods=10`, `rocLookback=10` |
