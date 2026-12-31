@@ -16,7 +16,7 @@
 import { atr, sourceValues, sessionStartFlags } from 'openalgo-charts';
 import type { IndicatorDescriptor, IndicatorInput } from 'openalgo-charts';
 import { sma, rma, nulls, smaSeededEma, vwma, percentileNearestRank } from './calc';
-import { emaOfGapped, smoothingMa } from './smoothing';
+import { emaOfGapped, smoothingMa, MA_TYPE_OPTIONS } from './smoothing';
 import { withTimeframe } from './timeframe';
 import { num, int, offsetOf, str, flag, src, zoneOf } from './settings';
 import { crosses } from './statistics';
@@ -174,15 +174,6 @@ export const MEDIAN: IndicatorDescriptor = {
     };
   },
 };
-
-/** The five kernels the reference `ma()` switch offers the ribbon. */
-const MA_TYPE_OPTIONS: readonly { label: string; value: string }[] = [
-  { label: 'SMA', value: 'SMA' },
-  { label: 'EMA', value: 'EMA' },
-  { label: 'SMMA (RMA)', value: 'SMMA (RMA)' },
-  { label: 'WMA', value: 'WMA' },
-  { label: 'VWMA', value: 'VWMA' },
-];
 
 /**
  * The ribbon's four lanes are configured identically, so the inputs are

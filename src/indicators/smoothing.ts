@@ -29,6 +29,18 @@ const SMOOTHING_MA_TYPES: readonly { label: string; value: string }[] = [
   { label: 'VWMA', value: 'VWMA' },
 ];
 
+/**
+ * The five kernels the reference `ma()` switch offers, each a `smoothingMa`
+ * branch: the Moving Average Ribbon's lane types and the Bollinger Bands basis.
+ */
+export const MA_TYPE_OPTIONS: readonly { label: string; value: string }[] = [
+  { label: 'SMA', value: 'SMA' },
+  { label: 'EMA', value: 'EMA' },
+  { label: 'SMMA (RMA)', value: 'SMMA (RMA)' },
+  { label: 'WMA', value: 'WMA' },
+  { label: 'VWMA', value: 'VWMA' },
+];
+
 /** Set by `maType` when the two Bollinger band plots become visible. */
 const BOLLINGER_MA = 'SMA + Bollinger Bands';
 
