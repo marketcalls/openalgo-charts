@@ -144,6 +144,8 @@ export interface ChartNavigationOptions {
   defaultVisibleBars: number;
   /** Initial/reset spacing in CSS pixels. Positive values override the bar count; 0 disables it. */
   defaultBarSpacing?: number;
+  /** Empty bars right of the last bar on a fit and a reset. Unset: `timeScale.rightOffset`. */
+  rightMargin?: number;
 }
 
 export interface ChartOptions {

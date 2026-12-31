@@ -790,6 +790,8 @@ function appearanceControls(chart: Chart): Control[] {
       (c) => pct(c.priceScaleOptions().marginTop), (c, v) => c.setCanvasOptions({ margins: { top: v } })),
     numCtl('canvas.margins.bottom', 'Bottom margin %', 'Plot margins', 10, { min: 0, max: 49, step: 1 },
       (c) => pct(c.priceScaleOptions().marginBottom), (c, v) => c.setCanvasOptions({ margins: { bottom: v } })),
+    numCtl('navigation.rightMargin', 'Right margin, bars', 'Plot margins', 4, { min: 0, max: 500, step: 1 },
+      (c) => c.timeScale.fitRightOffset, (c, v) => c.setNavigationOptions({ rightMargin: v })),
   ];
 }
 

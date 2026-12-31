@@ -30,7 +30,7 @@ export class TimeScale {
   private _barSpacing: number;
   private _rightOffset: number;
   /** The host's configured gap, which a fit returns to; a pan moves `_rightOffset` only. */
-  private readonly _fitRightOffset: number;
+  private _fitRightOffset: number;
   private readonly _minBarSpacing: number;
   private readonly _maxBarSpacing: number;
   private _width = 0;
@@ -78,6 +78,17 @@ export class TimeScale {
     const before = this.visibleRange();
     this._rightOffset = value;
     this._notifyChange(before);
+  }
+
+  /** The gap, in bars, a fit and a reset return to. */
+  public get fitRightOffset(): number {
+    return this._fitRightOffset;
+  }
+
+  /** Set the gap a fit and a reset return to. */
+  public setFitRightOffset(value: number): void {
+    if (!Number.isFinite(value)) return;
+    this._fitRightOffset = value;
   }
 
   /** Logical index of the latest bar; the right edge anchors to baseIndex+rightOffset. */

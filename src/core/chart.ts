@@ -454,7 +454,7 @@ export class Chart {
     if (margins.marginTop !== undefined || margins.marginBottom !== undefined) {
       this._priceScaleOptions = { ...this._priceScaleOptions, ...margins };
     }
-    this._input._patchNavigation(options.navigation ?? {});
+    this._input._patchNavigation(options.navigation ?? {}, false);
     const nav = options.timeNavigator ?? true;
     if (nav !== false) {
       const own = nav === true ? undefined : nav;

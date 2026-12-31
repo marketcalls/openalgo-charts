@@ -441,6 +441,7 @@ interface ChartNavigationOptions {
   mousePan: 'horizontal' | 'both';
   defaultVisibleBars: number;
   defaultBarSpacing?: number;
+  rightMargin?: number;
 }
 
 const chart = createChart(el, {
